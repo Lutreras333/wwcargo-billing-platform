@@ -1,0 +1,19 @@
+name: samples
+on: [push, pull_request]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # Every sample is executed AND self-asserts its documented outcome, so
+      # a green badge means the claims hold, not just that nothing crashed.
+      # The glob guarantees no sample can be silently left out of CI.
+      - name: Run every sample
+        run: |
+          for f in samples/*.py; do
+            echo "== $f"
+            python "$f" || exit 1
+          done

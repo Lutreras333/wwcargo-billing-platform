@@ -1,0 +1,3 @@
+# GitHub's language statistics skip a top-level samples/ folder by default.
+# The samples here are the code, so count them.
+samples/*.py linguist-documentation=false
