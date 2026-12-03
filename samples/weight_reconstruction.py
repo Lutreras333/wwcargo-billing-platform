@@ -1,20 +1,21 @@
 """
-Weight reconstruction -- recovering billing weights the logistics API stored
-in a systematically distorted form.
+Weight reconstruction: recovering billing weights that the logistics platform
+stored in a systematically distorted form.
 
-This is a faithful, runnable illustration of the production rule described in
-docs/engineering-highlights.md #1. All data here is FICTIONAL.
+A runnable illustration of the production rule described in
+docs/engineering-highlights.md, section 1. All data here is fictional.
 
-The distortion: suppliers type each shipment line's TOTAL weight into a field
-the platform treats as PER-UNIT, so the platform's stored total
-(= unit_weight * cases, per line) is inflated by the case count. The value the
-supplier actually entered survives, untouched, in `unit_weight`. The real
-billing weight is therefore the SUM of `unit_weight` across a shipment's
-lines -- grossed up for sub-full-box shipments, since those are billed as one
-full equivalent box.
+The distortion: suppliers type each shipment line's total weight into a field
+the logistics platform treats as per-unit, so the platform's stored total
+(unit_weight * cases, per line) is inflated by the case count. The value the
+supplier typed survives, untouched, in `unit_weight`. The billing weight is
+therefore the sum of `unit_weight` across a shipment's lines, grossed up when
+the shipment is under one full box, since that is billed as one full box.
 
-The rule below was validated against months of already-billed shipments as
-ground truth: 470 of 470 exact, max residual 0.04 kg.
+In production this rule reproduced the hand-billed weight, to the kilogram,
+on all 470 shipments of the three flights it was checked against
+(166 + 102 + 202). That was a one-time check on real data. Nothing in this
+file repeats it: the rows below are made up.
 """
 
 from dataclasses import dataclass
@@ -25,13 +26,14 @@ LB_TO_KG = 0.453592
 
 @dataclass
 class Line:
-    """One raw shipment line as the platform's web interface returns it."""
-    unit_weight: float          # what the supplier typed -- the LINE total
-    unit_dim_weight: float      # dimensional weight per the line
+    """One raw shipment line, as the logistics platform's web interface
+    returns it."""
+    unit_weight: float          # what the supplier typed: the line total
+    unit_dim_weight: float      # dimensional weight of the line
     unit_code: str              # 'kg' or 'lb'
     eq_boxes: float             # full-box equivalents for this line
-    cases: int                  # physical case count -- the factor the
-                                # platform wrongly multiplies unit_weight by
+    cases: int                  # physical case count: the factor the stored
+                                # total wrongly multiplies unit_weight by
 
 
 def _kg(value: float, unit_code: str) -> float:
@@ -40,30 +42,30 @@ def _kg(value: float, unit_code: str) -> float:
 
 def reconstruct(lines: list[Line]) -> tuple[int, int]:
     """Return (gross_kg, chargeable_kg) for one shipment, rounded to whole
-    kilos the way the company's export does (half-up).
+    kilos the way the company's export does (half up).
 
-    gross      = sum(unit_weight),  grossed up by 1/eq_boxes when the whole
+    gross      = sum(unit_weight), grossed up by 1/eq_boxes when the whole
                  shipment is under one full-box equivalent
-    chargeable = sum(unit_dim_weight)   -- pure dimensional; may be BELOW
-                 gross, so we deliberately do NOT take max(gross, chargeable)
+    chargeable = sum(unit_dim_weight). Purely dimensional. It may be below
+                 gross, so the rule does not take max(gross, chargeable).
 
-    `cases` is deliberately absent from the rule: multiplying by it is
-    exactly the corruption being undone.
+    `cases` is absent from the rule on purpose: multiplying by it is the
+    corruption being undone.
     """
     gross = sum(_kg(ln.unit_weight, ln.unit_code) for ln in lines)
     chargeable = sum(_kg(ln.unit_dim_weight, ln.unit_code) for ln in lines)
     eq = sum(ln.eq_boxes for ln in lines)
 
-    if 0 < eq < 1:                      # sub-full-box -> bill one full box
+    if 0 < eq < 1:                      # under one full box: bill one full box
         gross /= eq
 
     return int(gross + 0.5), int(chargeable + 0.5)
 
 
 # --------------------------------------------------------------------------- #
-# A worked example: a 22-full-box-equivalent shipment packed across 30 cases.
-# First the distortion is reproduced from the same rows the cure reads, so the
-# nonsensical stored figure isn't taken on faith.
+# A worked example: a shipment of 22 full-box equivalents packed in 30 cases.
+# First the distortion is reproduced from the same rows the rule reads, so the
+# impossible stored figure is not taken on faith.
 if __name__ == "__main__":
     shipment = [
         Line(unit_weight=48.92, unit_dim_weight=54.10, unit_code="kg",
@@ -76,12 +78,12 @@ if __name__ == "__main__":
              eq_boxes=2.0, cases=3),
     ]
 
-    # What the platform stores: each line's total re-multiplied by its case
-    # count. Physically impossible for 30 flower cases.
+    # What the logistics platform stores: each line's total multiplied again
+    # by its case count. Physically impossible for 30 cases of flowers.
     stored_kg = sum(_kg(ln.unit_weight, ln.unit_code) * ln.cases
                     for ln in shipment)
     stored_lb = stored_kg / LB_TO_KG
-    print(f"platform stored total: {stored_lb:,.0f} lb  (corrupted)")
+    print(f"logistics platform stored total: {stored_lb:,.0f} lb  (corrupted)")
     assert round(stored_lb) == 5285
 
     gross, chargeable = reconstruct(shipment)

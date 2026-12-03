@@ -1,12 +1,13 @@
 """
-Verification gate -- the machine conditions that replace human approval in a
-fully-automated billing pipeline. Nothing is sent unless ALL gates pass;
-anything short of that is HELD and reported.
+Verification gate: the machine conditions that replace human approval in a
+fully automated billing pipeline. Nothing is sent unless all four gates pass.
+Anything short of that is held and reported.
 
-Faithful, runnable illustration of docs/engineering-highlights.md #3. All data
-is FICTIONAL. This mirrors the gate the daily cycle applies per flight: it
-re-verifies the boxes against source, checks resolution/audit/email, and only
-then invoices -- otherwise it returns a HOLD with a human-readable reason.
+A runnable illustration of docs/engineering-highlights.md, section 3. All
+data is fictional. It mirrors the gate the daily cycle applies to each
+flight: re-verify the boxes against source, check resolution, audit and
+e-mail, and only then invoice. Otherwise it returns a hold with a reason a
+person can read.
 """
 
 from collections.abc import Callable
@@ -24,9 +25,9 @@ class FlightState:
 
 @dataclass(frozen=True)
 class GateResult:
-    """One bit of outcome, not two: a flight was either sent or held.
-    `sent` is derived from `held`, so the contradictory (sent AND held)
-    state is unrepresentable."""
+    """One bit of outcome: a flight was either sent or held. `sent` is
+    derived from `held`, so a result that is both sent and held cannot be
+    built."""
     held: bool
     reason: str
 
@@ -37,37 +38,39 @@ class GateResult:
 
 def invoice_flight(flight: FlightState, *,
                    send: Callable[[FlightState], None]) -> GateResult:
-    """Create + send the flight's invoices, but only through four hard gates.
-    `send` is the side-effecting call; it is reached only if every gate passes.
+    """Create and send the flight's invoices, but only through four gates.
+    `send` is the call with the side effect. It is reached only if every
+    gate passes.
     """
-    # Gate 1 -- the boxes must still match their source files. A stale or
+    # Gate 1: the boxes must still match their source files. A stale or
     # hand-edited row that no longer reconciles stops everything.
     if flight.verify_findings:
         return _hold(flight, "verification failed: "
                      + "; ".join(flight.verify_findings))
 
-    # Gate 2 -- every client/product resolved. An unknown entity means we
-    # might bill the wrong account; never guess an identity.
+    # Gate 2: every client and product resolved. An unknown entity could
+    # mean billing the wrong account, so an identity is never guessed.
     if flight.unresolved_entities:
         return _hold(flight, "unresolved: "
                      + ", ".join(flight.unresolved_entities))
 
-    # Gate 3 -- the pre-send audit (totals reconcile end to end).
+    # Gate 3: the pre-send audit. Totals reconcile end to end.
     if not flight.audit_ok:
         return _hold(flight, "pre-send audit did not reconcile")
 
-    # Gate 4 -- a customer email on file. No destination, no send.
+    # Gate 4: a customer e-mail on file. With no destination there is no
+    # send.
     if not flight.customer_email:
-        return _hold(flight, "no customer email on file")
+        return _hold(flight, "no customer e-mail on file")
 
     send(flight)
     return GateResult(held=False, reason=f"{flight.awb}: invoiced + sent")
 
 
 def _hold(flight: FlightState, why: str) -> GateResult:
-    # In production a hold also goes loud in the run's tiered email alert;
-    # the next scheduled cycle retries, so a flight that gets its missing
-    # piece flows through automatically with no further action.
+    # In production a hold is also reported in the run's e-mail. The next
+    # scheduled cycle retries, so a flight that gets its missing piece goes
+    # through with no further action.
     return GateResult(held=True, reason=f"HELD {flight.awb}: {why}")
 
 
@@ -79,7 +82,7 @@ if __name__ == "__main__":
     print(result.reason)                                        # sent
     assert result.sent
 
-    missing = FlightState(awb="000-0000-0002")                  # no email
+    missing = FlightState(awb="000-0000-0002")                  # no e-mail
     result = invoice_flight(missing, send=calls.append)
     print(result.reason)                                        # HELD
     assert result.held
@@ -92,5 +95,6 @@ if __name__ == "__main__":
     assert result.held
 
     print("actually sent:", [f.awb for f in calls])
-    # The gate's whole claim, executable: only the clean flight reached send.
+    # The gate's whole claim as an assertion: only the clean flight reached
+    # send.
     assert [f.awb for f in calls] == ["000-0000-0001"]

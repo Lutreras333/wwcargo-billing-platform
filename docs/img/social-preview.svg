@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" style="font:13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>WWCARGO billing platform</title>
+<rect width="1280" height="640" fill="#0d1117"/>
+<text x="80" y="92" fill="#8b949e" font-size="28">Case study by Lucas Utreras Acevedo</text>
+<text x="80" y="180" fill="#e6edf3" font-size="72" font-weight="600">WWCARGO billing platform</text>
+<text x="80" y="246" fill="#8b949e" font-size="31">One scheduled script books, verifies and invoices an air-cargo company's</text>
+<text x="80" y="290" fill="#8b949e" font-size="31">flights twice a day, with nobody at the keyboard.</text>
+<line x1="80" y1="334.5" x2="1200" y2="334.5" stroke="#30363d"/>
+<text x="80" y="436" fill="#e6edf3" font-size="92" font-weight="600">909</text>
+<text x="80" y="484" fill="#e6edf3" font-size="32">client invoices e-mailed</text>
+<text x="80" y="524" fill="#e6edf3" font-size="32">with no person involved</text>
+<text x="80" y="566" fill="#8b949e" font-size="28">7 Oct to 17 Nov 2026</text>
+<text x="521" y="436" fill="#e6edf3" font-size="92" font-weight="600">26</text>
+<text x="521" y="484" fill="#e6edf3" font-size="32">client companies</text>
+<text x="862" y="436" fill="#e6edf3" font-size="92" font-weight="600">1,260</text>
+<text x="862" y="484" fill="#e6edf3" font-size="32">tests before every push</text>
+<text x="862" y="524" fill="#e6edf3" font-size="32">in the private repository</text>
+<text x="862" y="566" fill="#8b949e" font-size="28">3 Dec 2026</text>
+</svg>

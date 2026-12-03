@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 485" width="880" height="485" role="img" style="font:13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Three feeds enter a five-stage cycle that writes Google Sheets and QuickBooks Online and holds a flight that fails a check.</title>
+<rect x="0.5" y="0.5" width="213" height="175" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="14" y="27" fill="#e6edf3" font-size="15" font-weight="600">Logistics platform</text>
+<text x="14" y="53" fill="#e6edf3" font-size="13" font-weight="600">REST API</text>
+<text x="14" y="71" fill="#8b949e" font-size="13">flight detection,</text>
+<text x="14" y="89" fill="#8b949e" font-size="13">manifest structure</text>
+<polyline points="214,69 238,69" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<text x="14" y="119" fill="#e6edf3" font-size="13" font-weight="600">Web interface</text>
+<text x="14" y="137" fill="#8b949e" font-size="13">raw shipment rows,</text>
+<text x="14" y="155" fill="#8b949e" font-size="13">per-line weights</text>
+<polyline points="214,135 238,135" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<rect x="0.5" y="188.5" width="213" height="81" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="14" y="215" fill="#e6edf3" font-size="15" font-weight="600">E-mail</text>
+<text x="14" y="235" fill="#8b949e" font-size="13">vendor invoice PDFs,</text>
+<text x="14" y="253" fill="#8b949e" font-size="13">duties reports</text>
+<polyline points="214,229 238,229 238,41 256,41" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="262,41 255,44.5 255,37.5" fill="#58a6ff"/>
+<rect x="262.75" y="0.75" width="354.5" height="349.5" rx="6" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+<text x="290" y="27" fill="#e6edf3" font-size="15" font-weight="600">The cycle: one deterministic script</text>
+<text x="290" y="47" fill="#8b949e" font-size="13">each step a subprocess, output captured</text>
+<rect x="290.5" y="62.5" width="299" height="37" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="304" y="86" fill="#e6edf3" font-size="15" font-weight="600">Detect</text>
+<text x="378" y="86" fill="#8b949e" font-size="13">new flights, more than one source</text>
+<polyline points="322,100 322,108" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="322,114 318.5,107 325.5,107" fill="#58a6ff"/>
+<rect x="290.5" y="114.5" width="299" height="37" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="304" y="138" fill="#e6edf3" font-size="15" font-weight="600">Ingest</text>
+<text x="378" y="138" fill="#8b949e" font-size="13">manifests, vendor PDFs, weights</text>
+<polyline points="322,152 322,160" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="322,166 318.5,159 325.5,159" fill="#58a6ff"/>
+<rect x="290.5" y="166.5" width="299" height="37" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="304" y="190" fill="#e6edf3" font-size="15" font-weight="600">Book</text>
+<text x="378" y="190" fill="#8b949e" font-size="13">six ledgers, live formulas</text>
+<polyline points="322,204 322,212" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="322,218 318.5,211 325.5,211" fill="#58a6ff"/>
+<rect x="290.5" y="218.5" width="299" height="37" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="304" y="242" fill="#e6edf3" font-size="15" font-weight="600">Verify</text>
+<text x="378" y="242" fill="#8b949e" font-size="13">writes re-read against source</text>
+<polyline points="322,256 322,264" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="322,270 318.5,263 325.5,263" fill="#58a6ff"/>
+<rect x="290.5" y="270.5" width="299" height="37" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="304" y="294" fill="#e6edf3" font-size="15" font-weight="600">Bill</text>
+<text x="378" y="294" fill="#8b949e" font-size="13">four gates, then the invoice</text>
+<text x="290" y="335" fill="#8b949e" font-size="13">the same behavior when run by hand</text>
+<rect x="666.5" y="0.5" width="213" height="81" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="680" y="27" fill="#e6edf3" font-size="15" font-weight="600">OS scheduler</text>
+<text x="680" y="47" fill="#8b949e" font-size="13">fires the script</text>
+<text x="680" y="65" fill="#8b949e" font-size="13">twice a day</text>
+<polyline points="666,41 624,41" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+<polygon points="618,41 625,37.5 625,44.5" fill="#8b949e"/>
+<rect x="666.5" y="170.5" width="213" height="81" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="680" y="197" fill="#e6edf3" font-size="15" font-weight="600">Google Sheets</text>
+<text x="680" y="217" fill="#8b949e" font-size="13">the company's books,</text>
+<text x="680" y="235" fill="#8b949e" font-size="13">six ledgers</text>
+<rect x="666.5" y="269.5" width="213" height="81" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="680" y="296" fill="#e6edf3" font-size="15" font-weight="600">QuickBooks Online</text>
+<text x="680" y="316" fill="#8b949e" font-size="13">client invoices e-mailed,</text>
+<text x="680" y="334" fill="#8b949e" font-size="13">vendor bills booked</text>
+<polyline points="590,185 660,185" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="666,185 659,188.5 659,181.5" fill="#58a6ff"/>
+<polyline points="666,237 596,237" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="590,237 597,233.5 597,240.5" fill="#58a6ff"/>
+<polyline points="590,289 660,289" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+<polygon points="666,289 659,292.5 659,285.5" fill="#58a6ff"/>
+<polyline points="290,237 276,237 276,373" fill="none" stroke="#d29922" stroke-width="1.5"/>
+<polygon points="276,379 272.5,372 279.5,372" fill="#d29922"/>
+<polyline points="290,289 276,289" fill="none" stroke="#d29922" stroke-width="1.5"/>
+<rect x="0.5" y="379.5" width="405" height="105" rx="6" fill="#161b22" stroke="#d29922"/>
+<text x="14" y="406" fill="#e6edf3" font-size="15" font-weight="600">A check fails</text>
+<text x="14" y="426" fill="#e6edf3" font-size="13">the flight is held, nothing is sent,</text>
+<text x="14" y="444" fill="#e6edf3" font-size="13">reported in the run's e-mail</text>
+<text x="14" y="462" fill="#8b949e" font-size="13">retried at the next cycle</text>
+<polyline points="406,432 430,432" fill="none" stroke="#d29922" stroke-width="1.5"/>
+<polygon points="436,432 429,435.5 429,428.5" fill="#d29922"/>
+<polyline points="527,351 527,373" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+<polygon points="527,379 523.5,372 530.5,372" fill="#8b949e"/>
+<rect x="436.5" y="379.5" width="443" height="105" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="450" y="406" fill="#e6edf3" font-size="15" font-weight="600">Subject line of the run's report e-mail</text>
+<text x="450" y="431" fill="#3fb950" style="font:13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve">[ok]</text>
+<text x="590" y="431" fill="#8b949e" font-size="13">clean run</text>
+<text x="450" y="450" fill="#e6edf3" style="font:13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve">[CHECK: n items]</text>
+<text x="590" y="450" fill="#8b949e" font-size="13">fine, but a person should look</text>
+<text x="450" y="469" fill="#f85149" style="font:13px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve">[N PROBLEMS]</text>
+<text x="590" y="469" fill="#8b949e" font-size="13">a step broke or money would be wrong</text>
+</svg>

@@ -1,3 +1,7 @@
 # GitHub's language statistics skip a top-level samples/ folder by default.
 # The samples here are the code, so count them.
 samples/*.py linguist-documentation=false
+
+# docs/img/figures.py writes the figures with LF line endings. Keep them that
+# way on every checkout so `python docs/img/figures.py --check` compares bytes.
+docs/img/*.svg text eol=lf

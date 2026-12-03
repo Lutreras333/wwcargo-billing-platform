@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" style="font:13px -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>A worked example of the corrupted stored weight, the reconstruction, and the three-flight validation.</title>
+<rect x="0.5" y="0.5" width="567" height="329" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="14" y="27" fill="#1f2328" font-size="15" font-weight="600">One shipment, as the logistics platform stores it</text>
+<text x="14" y="47" fill="#656d76" font-size="13">22 full-box equivalents, packed in 30 cases.</text>
+<text x="14" y="65" fill="#656d76" font-size="13">The supplier typed each line's total weight into a per-unit field.</text>
+<text x="14" y="83" fill="#656d76" font-size="13">The logistics platform multiplied it by the case count.</text>
+<text x="250" y="113" fill="#656d76" font-size="13" text-anchor="end">typed by supplier (kg)</text>
+<text x="370" y="113" fill="#656d76" font-size="13" text-anchor="end">cases</text>
+<text x="554" y="113" fill="#656d76" font-size="13" text-anchor="end">dimensional (kg)</text>
+<text x="14" y="136" fill="#656d76" font-size="13">line 1</text>
+<text x="250" y="136" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">48.92</text>
+<text x="370" y="136" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">9</text>
+<text x="554" y="136" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">54.10</text>
+<text x="14" y="158" fill="#656d76" font-size="13">line 2</text>
+<text x="250" y="158" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">16.31</text>
+<text x="370" y="158" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">3</text>
+<text x="554" y="158" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">18.02</text>
+<text x="14" y="180" fill="#656d76" font-size="13">line 3</text>
+<text x="250" y="180" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">122.31</text>
+<text x="370" y="180" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">15</text>
+<text x="554" y="180" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">131.40</text>
+<text x="14" y="202" fill="#656d76" font-size="13">line 4</text>
+<text x="250" y="202" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">24.46</text>
+<text x="370" y="202" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">3</text>
+<text x="554" y="202" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">31.50</text>
+<line x1="14" y1="215.5" x2="554" y2="215.5" stroke="#d0d7de"/>
+<text x="100" y="240" fill="#d1242f" style="font:600 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">5,285 lb</text>
+<text x="116" y="240" fill="#1f2328" font-size="13">stored by the logistics platform: typed × cases, summed (2,397 kg)</text>
+<text x="100" y="264" fill="#1a7f37" style="font:600 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">212 kg</text>
+<text x="116" y="264" fill="#1f2328" font-size="13">gross, reconstructed: the typed values, summed</text>
+<text x="100" y="288" fill="#1a7f37" style="font:600 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">235 kg</text>
+<text x="116" y="288" fill="#1f2328" font-size="13">chargeable, reconstructed: the dimensional values, summed</text>
+<text x="14" y="314" fill="#656d76" font-size="13">Fictional rows. samples/weight_reconstruction.py prints these three results.</text>
+<rect x="592.5" y="0.5" width="287" height="329" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="606" y="27" fill="#1f2328" font-size="15" font-weight="600">Checked against three flights</text>
+<text x="606" y="47" fill="#656d76" font-size="13">shipments where the rule gives the</text>
+<text x="606" y="65" fill="#656d76" font-size="13">hand-billed weight, to the kilogram</text>
+<text x="606" y="113" fill="#656d76" font-size="13">flight</text>
+<text x="866" y="113" fill="#656d76" font-size="13" text-anchor="end">shipments exact</text>
+<text x="606" y="136" fill="#1f2328" font-size="13">Flight A</text>
+<text x="866" y="136" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">166 / 166</text>
+<text x="606" y="158" fill="#1f2328" font-size="13">Flight B</text>
+<text x="866" y="158" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">102 / 102</text>
+<text x="606" y="180" fill="#1f2328" font-size="13">Flight C</text>
+<text x="866" y="180" fill="#1f2328" style="font:14px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">202 / 202</text>
+<line x1="606" y1="215.5" x2="866" y2="215.5" stroke="#d0d7de"/>
+<text x="606" y="240" fill="#1f2328" font-size="15" font-weight="600">Total</text>
+<text x="866" y="240" fill="#1a7f37" style="font:600 15px ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" xml:space="preserve" text-anchor="end">470 / 470</text>
+<text x="606" y="314" fill="#656d76" font-size="13">Real counts, from a one-time check.</text>
+</svg>

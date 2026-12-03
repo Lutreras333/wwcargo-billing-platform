@@ -1,11 +1,12 @@
 """
-Proving parser -- a financial parser that emits a record only if it can prove
-the record reconciles with its own totals. Otherwise it skips LOUDLY, with a
-stated reason, and never guesses.
+Proving parser: a financial parser that emits a record only if it can prove
+the record reconciles with its own totals. Otherwise it skips the record with
+a stated reason. It never guesses.
 
-Faithful, runnable illustration of the pattern in docs/engineering-highlights.md
-#2. All data is FICTIONAL. Returns (record | None, reason | None): exactly one
-is non-None, so a caller can log every skip.
+A runnable illustration of the pattern in docs/engineering-highlights.md,
+section 2. All data is fictional. The parser returns (record, None) or
+(None, reason): exactly one of the two is None, so a caller can log every
+skip.
 """
 
 import re
@@ -15,7 +16,7 @@ TOLERANCE = 0.02        # cents of float noise
 
 
 class ParsedInvoice(TypedDict):
-    """A PROVEN record -- every field below reconciled against the others."""
+    """A proven record: every field below reconciled against the others."""
     invoice: str
     pieces: int
     total: float
@@ -31,10 +32,15 @@ def _money(text: str) -> float | None:
 
 def parse_service_invoice(
         text: str) -> tuple[ParsedInvoice, None] | tuple[None, str]:
-    """A single flat-fee service invoice (e.g. a fumigation or handling fee).
+    """A single flat-fee service invoice (a fumigation or handling fee).
 
-    PROVEN or SKIPPED. Every guard below is a real failure mode seen in
-    production PDFs whose layout drifts.
+    Proven or skipped. The guards are four of the five listed in
+    docs/engineering-highlights.md, section 2: the charge table has exactly
+    four values, the flat fee's rate equals its amount, the memo's fee lines
+    sum to the total, and the printed total agrees with the charge line. The
+    fifth, the memo's piece count, is left out: the made-up invoice below has
+    no piece count in its memo. The guards are strict because production PDFs
+    drift in layout.
     """
     lines = [ln.strip() for ln in text.splitlines()]
 
@@ -64,19 +70,20 @@ def parse_service_invoice(
             nums.append(_money(lines[i]))
         i += 1
 
-    # EXACTLY four values. A populated optional column or a second charge line
-    # shifts the positions and would otherwise write a wrong number silently.
+    # Exactly four values. A populated optional column or a second charge
+    # line shifts the positions, and without this guard a wrong number would
+    # be written with no warning.
     if len(nums) != 4:
         return None, f"charge table has {len(nums)} values, expected 4: {nums}"
 
     pieces, _boxes, rate, amount = nums
     if rate != amount:
-        return None, (f"rate {rate} != amount {amount} -- not the single "
+        return None, (f"rate {rate} != amount {amount}: not the single "
                       "flat-fee layout this parser knows")
     if pieces != int(pieces):
         return None, f"piece count {pieces} is not whole"
 
-    # The memo must PROVE the header: itemized fees must sum to the total.
+    # The memo must prove the header: its itemized fees must sum to the total.
     fees = []
     for ln in lines[i:]:
         m = re.match(r"^(.+?)\s+\$([\d,]+\.?\d*)$", ln)
@@ -86,8 +93,9 @@ def parse_service_invoice(
     if abs(fee_sum - amount) > TOLERANCE:
         return None, f"fee lines sum {fee_sum:.2f} != total {amount:.2f}"
 
-    # ...and the invoice's own printed Total must agree with the charge line
-    # (catches a second charge line the collection window would have flattened).
+    # The invoice's own printed total must agree with the charge line too.
+    # This catches a second charge line that the collection window above
+    # would have flattened.
     printed = [_money(ln) for ln in lines
                if re.fullmatch(r"\$[\d,]+\.\d{2}", ln)]
     if not printed or abs(printed[0] - amount) > TOLERANCE:
@@ -98,6 +106,15 @@ def parse_service_invoice(
             "fees": fees}, None
 
 
+def _show(record: ParsedInvoice | None, reason: str | None) -> str:
+    """One readable line per parsed invoice, for the demo below."""
+    if record is None:
+        return f"SKIPPED: {reason}"
+    fees = " + ".join(f"{name} {fee:.2f}" for name, fee in record["fees"])
+    return (f"PROVEN {record['invoice']}: pieces {record['pieces']}, "
+            f"total {record['total']:.2f} = {fees}")
+
+
 if __name__ == "__main__":
     good = (
         "Invoice #\nF-1001\nDescription\nPieces\nKilo\nFull Boxes\nRate\n"
@@ -106,11 +123,11 @@ if __name__ == "__main__":
         "$120.00\n$120.00\n$0.00\n"
     )
     record, reason = parse_service_invoice(good)
-    print((record, reason))                       # (record, None)
+    print(_show(record, reason))
     assert reason is None
     assert record["total"] == 120.0 and record["pieces"] == 1
 
     tampered = good.replace("HANDLING $40.00", "HANDLING $45.00")
     record, reason = parse_service_invoice(tampered)
-    print((record, reason))                       # (None, 'fee lines sum ...')
+    print(_show(record, reason))
     assert record is None and reason.startswith("fee lines sum")
