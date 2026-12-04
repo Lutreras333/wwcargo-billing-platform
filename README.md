@@ -23,7 +23,9 @@ problems, and five runnable samples on fictional data.
 
 ## What one cycle does
 
-The OS scheduler fires one Python script at 8 AM and 8 PM Eastern. It runs five stages in order.
+The OS scheduler fires one Python script twice a day, twelve hours apart: 8 AM and 8 PM Eastern in
+winter. It runs five stages in order. Each stage is several named steps, and the run report counts
+them: the report of 4 Dec 2026 lists 36, all completed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-dark.svg">
